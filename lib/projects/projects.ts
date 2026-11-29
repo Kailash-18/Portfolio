@@ -72,8 +72,17 @@ const documentedRepos: Record<string, Omit<Project, "id" | "repo" | "repoName">>
 };
 
 export function getProjects(repos: Repo[]): Project[] {
-  const attached = caseStudies.map(project => ({ ...project, repo: repos.find(repo => repo.name.toLowerCase() === project.repoName?.toLowerCase()) }));
-  const additional = repos.filter(repo => !repo.fork && repo.name.toLowerCase() !== "kailash-18" && !attached.some(project => project.repo?.name === repo.name));
+  const attached = caseStudies.map(project => {
+    const repo = repos.find(repo => repo.name.toLowerCase() === project.repoName?.toLowerCase());
+    const fallbackRepo: Repo | undefined = project.repoName?.toLowerCase() === "kubernetes-deployment-platform" ? {
+      name: "Kubernetes-deployment-platform",
+      description: "Terraform and Jenkins implementation for a private, two-zone Amazon EKS release platform.",
+      html_url: "https://github.com/Kailash-18/Kubernetes-deployment-platform",
+      homepage: null, language: "HCL", stargazers_count: 0, topics: [], pushed_at: "2026-11-29T15:35:57Z", fork: false,
+    } : undefined;
+    return { ...project, repo: repo ?? fallbackRepo };
+  });
+  const additional = repos.filter(repo => !repo.fork && repo.name.toLowerCase() !== "kailash-18" && !caseStudies.some(project => project.repoName?.toLowerCase() === repo.name.toLowerCase()));
   additional.sort((a, b) => b.stargazers_count - a.stargazers_count || b.pushed_at.localeCompare(a.pushed_at));
   return [...attached, ...additional.map((repo): Project => {
     const documented = documentedRepos[repo.name.toLowerCase()];
@@ -84,5 +93,5 @@ export function getProjects(repos: Repo[]): Project[] {
       stack: [repo.language, ...repo.topics].filter((tag): tag is string => Boolean(tag)).slice(0, 4),
       visual: "repo", architecture: "", challenge: "", result: "",
     };
-  })];
+  })].sort((a, b) => a.repoName?.toLowerCase() === "kubernetes-deployment-platform" ? -1 : b.repoName?.toLowerCase() === "kubernetes-deployment-platform" ? 1 : 0);
 }
