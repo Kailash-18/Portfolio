@@ -45,12 +45,13 @@ const snapshotProfile: Profile = {
   avatar_url: "https://avatars.githubusercontent.com/u/201485712?v=4",
 };
 
-// Public REST snapshot, 21 November 2026. Retain real values if the API is unavailable.
+// Public REST snapshot, refreshed 29 November 2026. Retain real values if the API is unavailable.
 function snapshotRepo(name: string, language: string | null, pushed_at: string, overrides: Partial<Repo> = {}): Repo {
   return { name, language, pushed_at, description: null, html_url: profileUrl + "/" + name, homepage: null, stargazers_count: 0, topics: [], fork: false, ...overrides };
 }
 
 const snapshotRepos = [
+  snapshotRepo("Kubernetes-deployment-platform", "HCL", "2026-11-29T15:35:57Z", { description: "Terraform and Jenkins implementation for a private, two-zone Amazon EKS release platform." }),
   snapshotRepo("PolyGen", "JavaScript", "2026-11-19T11:50:17Z"),
   snapshotRepo("OmniSight", "Python", "2026-11-13T11:18:05Z", { description: "Autonomous Multimodal UI Self-Healing & Visual QA Agent" }),
   snapshotRepo("AWS_Three_Tyre", "HCL", "2026-11-09T20:02:32Z", { stargazers_count: 1 }),

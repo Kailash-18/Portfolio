@@ -9,7 +9,7 @@ export type Project = {
   architecture: string;
   challenge: string;
   result: string;
-  visual: "cloud" | "pipeline" | "gitops" | "mesh" | "scan" | "repo";
+  visual: "cloud" | "pipeline" | "gitops" | "cluster" | "mesh" | "scan" | "repo";
   repoName?: string;
   repo?: Repo;
 };
@@ -41,6 +41,15 @@ const caseStudies: Project[] = [
     challenge: "Configuration drift and access control complicate shared clusters. Git-based reconciliation and scoped permissions keep configuration changes traceable.",
     result: "Cluster configuration, application packaging and access rules are versioned alongside a monitoring stack built with Prometheus, Grafana and Alertmanager.",
     visual: "gitops",
+  },
+  {
+    id: "kubernetes-deployment-platform", title: "Kubernetes deployment platform", category: "Cloud & DevOps",
+    summary: "A Jenkins release workflow and Terraform foundation for a private, two-zone Amazon EKS platform.",
+    stack: ["Terraform", "Jenkins", "Amazon EKS", "Docker", "GHCR"],
+    architecture: "Changes on the main branch trigger Jenkins. The pipeline tests the API and metrics endpoints, validates Terraform, builds a Docker image tagged with the Jenkins build number, publishes it to GHCR, then updates the Kubernetes workload. Terraform defines a VPC across two availability zones, private subnets, an EKS cluster and worker nodes. An internal Kubernetes Service routes traffic to two API pods in the platform-demo namespace. Jenkins access is scoped to that namespace through IAM.",
+    challenge: "Keep infrastructure, image delivery and cluster permissions aligned while worker nodes stay in private subnets. The release flow verifies rollout health and restores the previous revision when a deployment fails; a first release has no earlier revision to restore.",
+    result: "A documented, ready-to-apply platform implementation with a main-branch release path, namespace-scoped deployment access and failure handling. The repository contains the project source; it does not claim that AWS resources or the Jenkins pipeline are already running in a live environment.",
+    visual: "cluster", repoName: "Kubernetes-deployment-platform",
   },
 
 ];

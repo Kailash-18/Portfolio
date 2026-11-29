@@ -9,6 +9,7 @@ function ProjectVisual({ project }: { project: Project }) {
     cloud: <><path d="M56 105h44l28-32h52m-80 32 28 32h52"/><Cloud x="19" y="82" width="46" height="46"/><Server x="183" y="48" width="48" height="48"/><Database x="183" y="114" width="48" height="48"/></>,
     pipeline: <><path d="M53 103h160"/>{[Braces,Box,Check].map((Icon,i)=><g key={i} transform={`translate(${24+i*88} 76)`}><rect width="55" height="55" rx="13"/><Icon x="13" y="13" width="29" height="29"/></g>)}</>,
     gitops: <><path d="M78 67q58-44 112 5m-4 67q-58 43-111-4"/><GitBranch x="30" y="79" width="49" height="49"/><ShipWheel x="166" y="67" width="73" height="73"/><path d="m180 54 12 19-22-1m-82 63-17-3 4 17"/></>,
+    cluster: <><path d="M66 75h48m38 0h46M86 107v32m45-32v32m45-32v32"/><GitBranch x="19" y="51" width="48" height="48"/><g transform="translate(114 44)"><rect width="40" height="40" rx="9"/><Cloud x="7" y="7" width="26" height="26"/></g>{[66,111,156].map((x,i)=><g key={x} transform={`translate(${x} 138)`}><rect width="42" height="34" rx="7"/><Box x="8" y="5" width="26" height="24"/></g>)}<path d="M190 67h38v48h-28"/><Check x="213" y="55" width="32" height="32"/></>,
     mesh: <g><path d="m134 26 76 53-10 72-72 32-67-45 2-66zM134 26l-22 67 98-14-60 53-22 51-16-90-49-21m-2 66 51-45 38 39 50 19M134 26l16 106"/></g>,
     scan: <><rect x="35" y="52" width="194" height="114" rx="9"/><path d="M35 77h194m-173-12h6m8 0h6m8 0h6m-30 34h41m-41 14h31"/><Scan x="127" y="84" width="68" height="68"/><Eye x="146" y="103" width="30" height="30"/></>,
     repo: <FileCode2 x="91" y="60" width="82" height="82"/>
@@ -20,6 +21,7 @@ const architectureStages: Record<Project["visual"], string[]> = {
   cloud: ["CloudFront", "Load-balanced frontend and API", "Private MySQL RDS", "Cross-region read replica"],
   pipeline: ["Source", "Jenkins build and test", "Docker image", "Kubernetes rollout or rollback"],
   gitops: ["Git repository", "Argo CD reconciliation", "Helm workloads on Kubernetes", "Prometheus and Grafana"],
+  cluster: ["GitHub main", "Jenkins test and image build", "GHCR versioned image", "Private Amazon EKS rollout"],
   mesh: ["Text prompt", "3D generation", "Mesh and material processing", "WebGL preview and export"],
   scan: ["Web page", "Browser capture", "Visual inspection", "Findings"],
   repo: [],
